@@ -53,6 +53,10 @@
       "rev": "17a64464c27c1be605adca13dbe48f2f402fe107",
       "src": "https://github.com/miikanissi/modus-themes.nvim"
     },
+    "monokai-nightasty.nvim": {
+      "rev": "8429fcab2499af83f27d0368f2a9490ad83d8536",
+      "src": "https://github.com/polirritmico/monokai-nightasty.nvim"
+    },
     "neovim": {
       "rev": "ff483051a47e27d84bdef47703538df1ed9f4a47",
       "src": "https://github.com/rose-pine/neovim"

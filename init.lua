@@ -82,6 +82,13 @@ vim.diagnostic.config {
     },
   }
 
+vim.api.nvim_create_autocmd('BufWritePre', {
+	pattern = { "*.zig", "*.zon" },
+	callback = function(ev)
+		vim.lsp.buf.format()
+	end
+})
+
 
 
 -- ========================================================================== --
@@ -117,7 +124,6 @@ vim.pack.add({
 -- ==                         PLUGIN CONFIGURATION                         == --
 -- ========================================================================== --
 
--- See :help tokyonight.nvim-tokyo-night-configuration
 vim.o.termguicolors = true
 vim.cmd.colorscheme('tokyonight-night')
 
@@ -136,9 +142,6 @@ require('mini.pairs').setup({})
 
 -- See :help MiniComment.config
 require('mini.comment').setup({})
-
--- See :help MiniSnippets.config
-require('mini.snippets').setup({})
 
 -- See :help MiniGit.config
 require('mini.git').setup({})
@@ -251,9 +254,6 @@ require('blink.cmp').setup({
 	fuzzy = {
 		implementation = 'prefer_rust_with_warning',
 	},
-	snippets = {
-		preset = 'mini_snippets',
-	},
 	completion = {
 		documentation = {
 			auto_show = true,
@@ -319,6 +319,18 @@ require('blink.cmp').setup({
 -- :help mason-default-settings
 require('mason').setup({})
 
+vim.lsp.config['zls'] = {
+  -- Set to 'zls' if `zls` is in your PATH
+	cmd = { '/home/ahsten/.zvm/bin/zls' },
+  filetypes = { 'zig' },
+  root_markers = { 'build.zig' },
+  -- There are two ways to set config options:
+  --   - edit your `zls.json` that applies to any editor that uses ZLS
+  --   - set in-editor config options with the `settings` field below.
+  --
+  -- Further information on how to configure ZLS:
+  -- https://zigtools.org/zls/configure/
+}
 -- Learn about mason-lspconfig
 -- :help mason-lspconfig-quickstart
 -- :help mason-lspconfig-default-settings
