@@ -47,40 +47,40 @@ vim.keymap.set('n', '<leader>bl', '<cmd>buffer #<cr>', {desc = 'Go to most recen
 local group = vim.api.nvim_create_augroup('user_cmds', {clear = true})
 
 vim.api.nvim_create_autocmd('TextYankPost', {
-  desc = 'Highlight on yank',
-  group = group,
-  callback = function()
-    vim.highlight.on_yank({})
-  end,
+	desc = 'Highlight on yank',
+	group = group,
+	callback = function()
+		vim.highlight.on_yank({})
+	end,
 })
 
 vim.api.nvim_create_autocmd('FileType', {
-  pattern = {'help', 'man'},
-  group = group,
-  command = 'nnoremap <buffer> q <cmd>quit<cr>'
+	pattern = {'help', 'man'},
+	group = group,
+	command = 'nnoremap <buffer> q <cmd>quit<cr>'
 })
 
 vim.diagnostic.config {
-    update_in_insert = false,
-    severity_sort = true,
-    float = { border = 'rounded', source = 'if_many' },
-    underline = { severity = { min = vim.diagnostic.severity.WARN } },
+	update_in_insert = false,
+	severity_sort = true,
+	float = { border = 'rounded', source = 'if_many' },
+	underline = { severity = { min = vim.diagnostic.severity.WARN } },
 
-    -- Can switch between these as you prefer
-    virtual_text = true, -- Text shows up at the end of the line
-    virtual_lines = false, -- Text shows up underneath the line, with virtual lines
+	-- Can switch between these as you prefer
+	virtual_text = true, -- Text shows up at the end of the line
+	virtual_lines = false, -- Text shows up underneath the line, with virtual lines
 
-    -- Auto open the float, so you can easily read the errors when jumping with `[d` and `]d`
-    jump = {
-      on_jump = function(_, bufnr)
-        vim.diagnostic.open_float {
-          bufnr = bufnr,
-          scope = 'cursor',
-          focus = false,
-        }
-      end,
-    },
-  }
+	-- Auto open the float, so you can easily read the errors when jumping with `[d` and `]d`
+	jump = {
+		on_jump = function(_, bufnr)
+			vim.diagnostic.open_float {
+				bufnr = bufnr,
+				scope = 'cursor',
+				focus = false,
+			}
+		end,
+	},
+}
 
 vim.api.nvim_create_autocmd('BufWritePre', {
 	pattern = { "*.zig", "*.zon" },
@@ -101,23 +101,25 @@ mini.branch = 'main'
 mini.packpath = vim.fn.stdpath('data') .. '/site'
 
 vim.pack.add({
-  'https://github.com/nvim-mini/mini.nvim',
-  'https://github.com/neovim/nvim-lspconfig',
-  'https://github.com/nvim-treesitter/nvim-treesitter',
-  'https://github.com/mason-org/mason.nvim',
-  'https://github.com/mason-org/mason-lspconfig.nvim',
-  'https://github.com/folke/tokyonight.nvim',
-  'https://github.com/folke/snacks.nvim',
-  'https://codeberg.org/ziglang/zig.vim',
-  'https://github.com/rafamadriz/friendly-snippets',
-  {
-	  src = 'https://github.com/saghen/blink.cmp',
-	  version = 'v1.9.1',
-  },
-  {
-	  src = 'https://github.com/VonHeikemen/ts-enable.nvim',
-	  version = 'v2.x',
-  },
+	'https://github.com/nvim-mini/mini.nvim',
+	'https://github.com/neovim/nvim-lspconfig',
+	'https://github.com/nvim-treesitter/nvim-treesitter',
+	'https://github.com/mason-org/mason.nvim',
+	'https://github.com/mason-org/mason-lspconfig.nvim',
+	'https://github.com/folke/tokyonight.nvim',
+	'https://github.com/folke/snacks.nvim',
+	'https://codeberg.org/ziglang/zig.vim',
+	'https://github.com/rafamadriz/friendly-snippets',
+	'https://github.com/sjl/badwolf',
+	'https://github.com/vim-test/vim-test',
+	{
+		src = 'https://github.com/saghen/blink.cmp',
+		version = 'v1.9.1',
+	},
+	{
+		src = 'https://github.com/VonHeikemen/ts-enable.nvim',
+		version = 'v2.x',
+	},
 })
 
 -- ========================================================================== --
@@ -125,7 +127,7 @@ vim.pack.add({
 -- ========================================================================== --
 
 vim.o.termguicolors = true
-vim.cmd.colorscheme('tokyonight-night')
+vim.cmd.colorscheme('badwolf')
 
 -- See :help MiniStatusline.config
 vim.o.showmode = false
@@ -248,6 +250,9 @@ vim.keymap.set('n', '<leader>?', function() Snacks.picker('keymaps') end, {desc 
 vim.keymap.set('n', '<leader>gb', function() Snacks.git.blame_line() end, {desc = 'Git blame'})
 vim.keymap.set('n', '<leader>glg', function() Snacks.lazygit() end, {desc = 'Open lazygit'})
 
+vim.keymap.set('n', '<leader>tn',  "<cmd>TestNearest<CR>", {desc = 'Run nearest test'})
+vim.keymap.set('n', '<leader>tf', "<cmd>TestFile<CR>", {desc = 'Run current file'})
+
 -- Autocompletion
 -- docs: https://cmp.saghen.dev/configuration/general.html
 require('blink.cmp').setup({
@@ -288,28 +293,7 @@ require('blink.cmp').setup({
 		['<Down>'] = {'select_next', 'fallback'},
 		['<C-p>'] = {'select_prev', 'fallback_to_mappings'},
 		['<C-n>'] = {'select_next', 'fallback_to_mappings'},
-		['<S-Tab>'] = {'select_prev', 'fallback'},
-		['<Tab>'] = {
-			'select_next',
-			function(cmp)
-				local cursor_pos = vim.api.nvim_win_get_cursor(0)
-				local col = cursor_pos[2]
-
-				if col == 0 then
-					return
-				end
-
-				local line = cursor_pos[1] - 1
-				local ch = vim.api.nvim_buf_get_text(0, line, col - 1, line, col, {})[1] or ''
-				if ch == '' or ch:match('%s') then
-					return
-				end
-
-				return cmp.show()
-			end,
-			'fallback'
-		},
-},
+	},
 })
 
 -- LSP setup
@@ -320,16 +304,16 @@ require('blink.cmp').setup({
 require('mason').setup({})
 
 vim.lsp.config['zls'] = {
-  -- Set to 'zls' if `zls` is in your PATH
+	-- Set to 'zls' if `zls` is in your PATH
 	cmd = { '/home/ahsten/.zvm/bin/zls' },
-  filetypes = { 'zig' },
-  root_markers = { 'build.zig' },
-  -- There are two ways to set config options:
-  --   - edit your `zls.json` that applies to any editor that uses ZLS
-  --   - set in-editor config options with the `settings` field below.
-  --
-  -- Further information on how to configure ZLS:
-  -- https://zigtools.org/zls/configure/
+	filetypes = { 'zig' },
+	root_markers = { 'build.zig' },
+	-- There are two ways to set config options:
+	--   - edit your `zls.json` that applies to any editor that uses ZLS
+	--   - set in-editor config options with the `settings` field below.
+	--
+	-- Further information on how to configure ZLS:
+	-- https://zigtools.org/zls/configure/
 }
 -- Learn about mason-lspconfig
 -- :help mason-lspconfig-quickstart

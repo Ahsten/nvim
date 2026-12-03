@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "badwolf": {
+      "rev": "585229900fc5beaa9df14f7734cde0f1e1524bd3",
+      "src": "https://github.com/sjl/badwolf"
+    },
     "blink.cmp": {
       "rev": "2ef3db111181c5eef22a462aa0122349a6027f28",
       "src": "https://github.com/saghen/blink.cmp",
@@ -57,6 +61,22 @@
       "rev": "8429fcab2499af83f27d0368f2a9490ad83d8536",
       "src": "https://github.com/polirritmico/monokai-nightasty.nvim"
     },
+    "neotest": {
+      "rev": "27bf921498043f7ecd821d6db68d05de244bbd02",
+      "src": "https://github.com/nvim-neotest/neotest"
+    },
+    "neotest-java": {
+      "rev": "30cbbd23e6dca0309500632052bc3fe2ba4c3d6d",
+      "src": "https://github.com/rcasia/neotest-java"
+    },
+    "neotest-nodejs": {
+      "rev": "fc254cd0c91ad2b28aa457e20b3bd02216bfc433",
+      "src": "https://github.com/AkisArou/neotest-nodejs"
+    },
+    "neotest-zig": {
+      "rev": "de63f3b9a182d374d2e71cf44385326682ec90e7",
+      "src": "https://github.com/lawrence-laz/neotest-zig"
+    },
     "neovim": {
       "rev": "ff483051a47e27d84bdef47703538df1ed9f4a47",
       "src": "https://github.com/rose-pine/neovim"
@@ -68,6 +88,10 @@
     "nvim-lspconfig": {
       "rev": "16812abf0e8d8175155f26143a8504e8253e92b0",
       "src": "https://github.com/neovim/nvim-lspconfig"
+    },
+    "nvim-nio": {
+      "rev": "edcc181a875301dd21840189aa2f2f9ad69fc172",
+      "src": "https://github.com/nvim-neotest/nvim-nio"
     },
     "nvim-treesitter": {
       "rev": "7caec274fd19c12b55902a5b795100d21531391f",
@@ -105,6 +129,10 @@
       "rev": "b6cbde53a490075c59f9b78c54530abf034a47d4",
       "src": "https://github.com/VonHeikemen/ts-enable.nvim",
       "version": "'v2.x'"
+    },
+    "vim-test": {
+      "rev": "5310cdab265585de860c31832c5fac4548afe637",
+      "src": "https://github.com/vim-test/vim-test"
     },
     "which-key.nvim": {
       "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",
